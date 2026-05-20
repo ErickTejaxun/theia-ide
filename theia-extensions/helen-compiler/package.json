@@ -1,0 +1,46 @@
+{
+  "name": "theia-ide-helen-compiler-ext",
+  "version": "1.71.100",
+  "keywords": [
+    "theia-extension"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eclipse-theia/theia-ide.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eclipse-theia/theia-ide/issues"
+  },
+  "homepage": "https://github.com/eclipse-theia/theia-ide",
+  "files": [
+    "lib",
+    "src"
+  ],
+  "dependencies": {
+    "@theia/core": "1.72.0-next.20",
+    "@theia/editor": "1.72.0-next.20",
+    "@theia/monaco": "1.72.0-next.20",
+    "@theia/monaco-editor-core": "1.72.0-next.20",
+    "@theia/terminal": "1.72.0-next.20"
+  },
+  "devDependencies": {
+    "rimraf": "^2.7.1",
+    "typescript": "^4.9.5"
+  },
+  "scripts": {
+    "clean": "rimraf lib *.tsbuildinfo",
+    "build": "tsc -b",
+    "lint": "eslint --ext js,jsx,ts,tsx src",
+    "lint:fix": "eslint --ext js,jsx,ts,tsx src --fix",
+    "watch": "tsc -w",
+    "update:theia": "ts-node ../../scripts/update-theia-version.ts",
+    "update:next": "ts-node ../../scripts/update-theia-version.ts next"
+  },
+  "theiaExtensions": [
+    {
+      "frontend": "lib/browser/helen-compiler-frontend-module",
+      "backend": "lib/node/helen-compiler-backend-module"
+    }
+  ]
+}
